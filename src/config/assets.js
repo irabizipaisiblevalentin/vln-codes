@@ -55,7 +55,8 @@ const isPersonalAsset = (path) =>
     (path.startsWith(ASSET_ROOT + '/branding/') ||
      path === ASSET_ROOT + '/social/og-image.webp' ||
      path.startsWith(ASSET_ROOT + '/projects/') ||
-     path.startsWith(ASSET_ROOT + '/certificates/'));
+     path.startsWith(ASSET_ROOT + '/certificates/') ||
+     path.startsWith(ASSET_ROOT + '/audio/'));
 
 let assetPackOverride = null;
 

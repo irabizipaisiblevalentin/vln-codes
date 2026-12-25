@@ -83,7 +83,8 @@ export const AudioProvider = ({ children }) => {
             'szummiasta': '/sounds/szummiasta.mp3', // Szum miasta w pokoju The Gallery
             'uchyleniedrzwi': '/sounds/uchyleniedrzwi.mp3', // Skrzypienie przy najechaniu
             'otwarciedrzwi': '/sounds/otwarciedrzwi.mp3',   // Otwarcie głównych/bocznych drzwi
-            'zamknieciedrzwi': '/sounds/zamknieciedrzwi.mp3' // Zamykanie drzwi
+            'zamknieciedrzwi': '/sounds/zamknieciedrzwi.mp3', // Zamykanie drzwi
+            'pencil': '/assets/vln/audio/pencil.mp3' // Preloader pencil drawing sound
         };
         const path = resolveAsset(soundPaths[soundName] || `/sounds/${soundName}.mp3`);
 
