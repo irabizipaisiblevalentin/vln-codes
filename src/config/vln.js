@@ -93,7 +93,7 @@ export const SITE = {
     ogImage: resolveAsset('ogImage'),
     favicon: resolveAsset('favicon32'),
     appleTouchIcon: resolveAsset('appleTouchIcon'),
-    isTemporaryUrl: true, // Flip to false once the final domain is confirmed.
+    isTemporaryUrl: false,
 };
 
 // ---------------------------------------------------------------------------

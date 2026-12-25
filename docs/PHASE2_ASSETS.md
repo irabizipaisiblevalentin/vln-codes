@@ -59,7 +59,7 @@ All 10 previously missing references now exist in `public/assets/vln/`:
 
 ## 5. Temporary placeholders & remaining uncertainties
 - **Portrait/avatar slots (14 files)** are explicitly flagged `placeholder: true` in the manifest: abstract `VLN_` code-window motifs, not a depiction of Valentin.
-- Final domain is still unconfirmed (`VITE_SITE_URL` defaults to `http://localhost:5173`).
+- Custom domain `vlncodes.xyz.ci` attached to the Vercel project; `VITE_SITE_URL=https://vlncodes.xyz.ci`.
 - `https://icodeai.vercel.app` currently returns HTTP 404 from this environment while the repository's declared homepage `https://icodeai.us.ci` returns 200; both are recorded on the iCode entry.
 - `icode-editor` is documented as an experimental VS Code OSS fork; `La-porte-a-D-or` and `I` are described from their READMEs without assuming completion beyond stated status.
 - Contact form key (`VITE_WEB3FORMS_KEY`), PostHog keys, email and unprovided social URLs (LinkedIn, Facebook, X, Behance, CodePen, Dribbble, Awwwards, Muzli, UI Sketchbook) remain unset; no facts invented.
