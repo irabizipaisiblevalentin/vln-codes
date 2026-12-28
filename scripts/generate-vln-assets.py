@@ -64,7 +64,17 @@ CERTIFICATE_DEFS = [
     {"id": "programming-fundamentals", "kind": "pdf", "source": "Learn the Latest Tech Skills; Advance Your Career _ Udacity.pdf",
      "publicFile": "programming-fundamentals.pdf",
      "label": "Programming Fundamentals", "date": "February 3, 2025", "issuer": "Udacity"},
+    # Training certificates listed on the owner's professional CV (no separate
+    # certificate files were supplied, so cards link to the CV as evidence).
+    {"id": "stp26-training", "kind": "cv", "source": None,
+     "label": "STP'26 Training", "date": "", "issuer": "Professional CV"},
+    {"id": "ejolabs-training", "kind": "cv", "source": None,
+     "label": "EjoLabs Training", "date": "", "issuer": "Professional CV"},
 ]
+
+CV_PDF = CERT_SRC / "Irabizi_Paisible_Valentin_Professional_CV.pdf"
+CV_PUBLIC_NAME = "Irabizi_Paisible_Valentin_Professional_CV.pdf"
+CV_PUBLIC_PATH = f"/{CV_PUBLIC_NAME}"
 
 PAPER = (246, 241, 231)
 PAPER_DARK = (232, 224, 209)
@@ -636,29 +646,92 @@ def render_pdf_cover(pdf_path, definition, out_path):
     return cover
 
 
+def render_cv_cover(definition, out_path):
+    """Neutral paper card for a training certificate listed on the owner's CV."""
+    cover = Image.new("RGB", (1000, 1414), PAPER)
+    draw = ImageDraw.Draw(cover)
+    ink_border(draw, 1000, 1414, None, pad=24, width=3)
+
+    kicker_font = font(30, bold=True)
+    title_font = font(64, bold=True)
+    sub_font = font(34)
+    small_font = font(30)
+    accent = GOLD if definition["id"] == "stp26-training" else TEAL
+
+    kicker = "TRAINING & CERTIFICATES"
+    bbox = draw.textbbox((0, 0), kicker, font=kicker_font)
+    draw.text(((1000 - (bbox[2] - bbox[0])) // 2, 210), kicker, font=kicker_font, fill=accent)
+
+    draw.line([(180, 290), (820, 290)], fill=INK, width=3)
+    draw.ellipse((482, 278, 518, 302), fill=accent, outline=INK, width=2)
+
+    title_lines = []
+    line = ""
+    for word in definition["label"].split():
+        candidate = f"{line} {word}".strip()
+        if draw.textlength(candidate, font=title_font) > 820 and line:
+            title_lines.append(line)
+            line = word
+        else:
+            line = candidate
+    if line:
+        title_lines.append(line)
+    y = 520
+    for text_line in title_lines[:2]:
+        bbox = draw.textbbox((0, 0), text_line, font=title_font)
+        draw.text(((1000 - (bbox[2] - bbox[0])) // 2, y), text_line, font=title_font, fill=INK)
+        y += 84
+
+    sub = "Certificate listed on Professional CV"
+    bbox = draw.textbbox((0, 0), sub, font=sub_font)
+    draw.text(((1000 - (bbox[2] - bbox[0])) // 2, y + 60), sub, font=sub_font, fill=PENCIL)
+
+    body = "IRABIZI PAISIBLE VALENTIN"
+    bbox = draw.textbbox((0, 0), body, font=font(42, bold=True))
+    draw.text(((1000 - (bbox[2] - bbox[0])) // 2, 900), body, font=font(42, bold=True), fill=INK)
+    draw.line([(260, 980), (740, 980)], fill=accent, width=4)
+
+    footer = "Building beyond imagination."
+    bbox = draw.textbbox((0, 0), footer, font=small_font)
+    draw.text(((1000 - (bbox[2] - bbox[0])) // 2, 1150), footer, font=small_font, fill=PENCIL)
+    cover.save(out_path, "WEBP", quality=88)
+    return cover
+
+
 def make_certificate_assets():
     """Generate dark/color card pairs and publish PDFs for the About awards."""
     PUBLIC_CERTS.mkdir(parents=True, exist_ok=True)
     CERT_OUT.mkdir(parents=True, exist_ok=True)
+    if CV_PDF.exists():
+        shutil.copy2(CV_PDF, PUBLIC / CV_PUBLIC_NAME)
     produced = {}
     for definition in CERTIFICATE_DEFS:
-        src = CERT_SRC / definition["source"]
-        assert src.exists(), f"Missing certificate {src}"
         cid = definition["id"]
         dark_rel = f"/assets/vln/certificates/{cid}-dark.webp"
         color_rel = f"/assets/vln/certificates/{cid}-color.webp"
         dark_out = CERT_OUT / f"{cid}-dark.webp"
         color_out = CERT_OUT / f"{cid}-color.webp"
+        source_label = definition["source"]
         if definition["kind"] == "image":
+            src = CERT_SRC / definition["source"]
+            assert src.exists(), f"Missing certificate {src}"
             im = Image.open(src).convert("RGB")
             save_dark_color_pair(im, dark_out, color_out)
+        elif definition["kind"] == "cv":
+            render_cv_cover(definition, color_out)
+            dark_variant(Image.open(color_out).convert("RGB")).save(dark_out, "WEBP", quality=88)
+            definition["pdf"] = CV_PUBLIC_PATH
+            source_label = CV_PUBLIC_NAME
         else:
+            src = CERT_SRC / definition["source"]
+            assert src.exists(), f"Missing certificate {src}"
             pdf_rel = f"/certificates/{definition['publicFile']}"
             shutil.copy2(src, PUBLIC / pdf_rel.lstrip("/"))
-            render_pdf_cover(src, definition, color_out)
-            dark_variant(Image.open(color_out).convert("RGB")).save(dark_out, "WEBP", quality=88)
+            if not color_out.exists():
+                render_pdf_cover(src, definition, color_out)
+                dark_variant(Image.open(color_out).convert("RGB")).save(dark_out, "WEBP", quality=88)
             definition["pdf"] = pdf_rel
-        produced[cid] = (dark_rel, color_rel, definition["source"])
+        produced[cid] = (dark_rel, color_rel, source_label)
     return produced
 
 
@@ -952,7 +1025,7 @@ def main():
 
     # Add non-legacy semantic asset entries
     cert_sources = {
-        path: f"certificates/{src}"
+        path: (f"certificates/{src}" if (CERT_SRC / src).exists() else src)
         for dark_rel, color_rel, src in cert_assets.values()
         for path in (dark_rel, color_rel)
     }

@@ -119,7 +119,7 @@ Verified in Chromium (production preview): entering `/studio` shows all six stud
 
 ## 11. About awards — owner certificates (25 Dec 2026, per owner request)
 
-The three original floating "SOTD / SOTM / OTHER" award cards (and their `aboutSotyCard`, `aboutSotdCard`, `aboutSotmCard`, `aboutAwardButton` textures) were removed from `AwardsMilestone` in `src/components/canvas/rooms/About/InfiniteSkyManager.jsx`. The same milestone position, "AWARDS" title, scroll-driven reveal, `revealBasicMaterial` brush-stroke hover and hover scale animation now display the seven owner-earned files from `certificates/`:
+The three original floating "SOTD / SOTM / OTHER" award cards (and their `aboutSotyCard`, `aboutSotdCard`, `aboutSotmCard`, `aboutAwardButton` textures) were removed from `AwardsMilestone` in `src/components/canvas/rooms/About/InfiniteSkyManager.jsx`. The same milestone position, "CERTIFICATES" title, scroll-driven reveal, `revealBasicMaterial` brush-stroke hover and hover scale animation now display the seven owner-earned files from `certificates/` plus two training certificates listed on the owner's professional CV:
 
 | Source file | Certificate | Type |
 |---|---|---|
@@ -130,8 +130,10 @@ The three original floating "SOTD / SOTM / OTHER" award cards (and their `aboutS
 | `certificates/4.pdf` | Android Developer Fundamentals — Udacity, February 3, 2025 | PDF + A4 cover |
 | `certificates/Data Analysis.pdf` | Data Analysis Fundamentals — Udacity, February 18, 2025 | PDF + A4 cover |
 | `certificates/Learn the Latest Tech Skills; Advance Your Career _ Udacity.pdf` | Programming Fundamentals — Udacity, February 3, 2025 | PDF + A4 cover |
+| Professional CV — Training & Certificates | STP'26 Training — Certificate | CV PDF + neutral record card |
+| Professional CV — Training & Certificates | EjoLabs Training — Certificate | CV PDF + neutral record card |
 
-`scripts/generate-vln-assets.py` generates a dark/color WebP pair for each of the 7 entries under `public/assets/vln/certificates/` (14 files; dark variants use the same dim monochrome treatment as the corridor wall pictures). For each PDF it also renders page 1 with `pdftoppm`, composes an A4-portrait 1000×1414 cover with the real certificate page plus its verified title, issuer and date, and copies the PDF to `public/certificates/` with a clean ASCII filename. All 14 pairs are registered as semantic keys (`cert*Dark` / `cert*Color`) and preloaded in `src/config/texturePreloadList.js`; `src/config/assets.js` treats `/assets/vln/certificates/` as a personal asset in original-ITom-assets mode.
+`scripts/generate-vln-assets.py` generates a dark/color WebP pair for each of the 9 entries under `public/assets/vln/certificates/` (18 files; dark variants use the same dim monochrome treatment as the corridor wall pictures). The CV itself is published at `public/Irabizi_Paisible_Valentin_Professional_CV.pdf` and opens in the document viewer for the two training record cards. For each PDF it also renders page 1 with `pdftoppm`, composes an A4-portrait 1000×1414 cover with the real certificate page plus its verified title, issuer and date, and copies the PDF to `public/certificates/` with a clean ASCII filename. All 14 pairs are registered as semantic keys (`cert*Dark` / `cert*Color`) and preloaded in `src/config/texturePreloadList.js`; `src/config/assets.js` treats `/assets/vln/certificates/` as a personal asset in original-ITom-assets mode.
 
 Interaction: dark card by default → hovering runs `uProgress 0 → 1` with `revealBasicMaterial` to brush-reveal the exact full-color image/cover and sets `cursor: pointer`; clicking opens `GlobalOverlay`'s new `document_viewer` layout — an `<iframe>` of the PDF document for certificates (plus "Open PDF ↗"), or the enlarged full-color image for picture awards. No original-author award copy, labels or counts remain in `ACHIEVEMENTS`.
 

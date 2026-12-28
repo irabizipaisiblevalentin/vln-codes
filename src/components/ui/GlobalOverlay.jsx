@@ -406,7 +406,7 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                         </button>
                     </div>
 
-                    {/* === LAYOUT: CONTACT CARD (phone + WhatsApp) === */}
+                    {/* === LAYOUT: CONTACT CARD (phone + WhatsApp + email) === */}
                     {content.layout === 'contact_card' ? (
                         <div style={{
                             display: 'flex',

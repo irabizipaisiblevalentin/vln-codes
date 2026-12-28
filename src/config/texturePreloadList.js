@@ -176,6 +176,8 @@ export const ABOUT_TEXTURES = vln([
     'certAndroidFundamentalsDark', 'certAndroidFundamentalsColor',
     'certDataAnalysisFundamentalsDark', 'certDataAnalysisFundamentalsColor',
     'certProgrammingFundamentalsDark', 'certProgrammingFundamentalsColor',
+    'certStp26TrainingDark', 'certStp26TrainingColor',
+    'certEjolabsTrainingDark', 'certEjolabsTrainingColor',
     // Journey islands
     '/textures/about/uowyspa.webp',
     '/textures/about/freelancewyspa.webp',

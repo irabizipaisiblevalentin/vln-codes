@@ -252,19 +252,20 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
     const handleMailSelect = () => {
         // Owner-supplied phone: call directly or open a WhatsApp chat.
         // Uses the existing torn-paper overlay (no redesign of the 3D room).
-        if (CONTACT.email) {
-            window.location.href = `mailto:${CONTACT.email}`;
-            return;
-        }
-        if (CONTACT.phone) {
+        if (CONTACT.phone || CONTACT.email) {
+            const items = [];
+            if (CONTACT.phone) {
+                items.push({ label: 'Call on phone', value: CONTACT.phoneDisplay, url: CONTACT.telUrl, external: false });
+                items.push({ label: 'Message on WhatsApp', value: CONTACT.phoneDisplay, url: CONTACT.whatsappUrl, external: true });
+            }
+            if (CONTACT.email) {
+                items.push({ label: 'Send an email', value: CONTACT.email, url: `mailto:${CONTACT.email}`, external: false });
+            }
             openOverlay({
                 layout: 'contact_card',
                 title: 'Get in touch',
-                platformConfig: { label: 'MESSAGE · PHONE · WHATSAPP', color: '#1a1a1a' },
-                items: [
-                    { label: 'Call on phone', value: CONTACT.phoneDisplay, url: CONTACT.telUrl, external: false },
-                    { label: 'Message on WhatsApp', value: CONTACT.phoneDisplay, url: CONTACT.whatsappUrl, external: true },
-                ],
+                platformConfig: { label: 'MESSAGE · PHONE · WHATSAPP · EMAIL', color: '#1a1a1a' },
+                items,
             });
         }
 

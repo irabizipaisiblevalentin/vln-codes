@@ -35,8 +35,8 @@ export const IDENTITY = Object.freeze({
     monogram: 'VLN',
     signature: 'Building beyond imagination.',
     location: 'Rwanda',
-    identity: 'AI-driven technology creator and product visionary.',
-    role: 'AI-Driven Technology Creator & Product Visionary',
+    identity: 'AI-driven technology creator, product visionary and founder of iCode.',
+    role: 'AI-Driven Technology Creator, Product Visionary & Founder of iCode',
 });
 
 // ---------------------------------------------------------------------------
@@ -79,7 +79,7 @@ export const SITE = {
     get url() { return getSiteUrl(); },
     get host() { return getSiteHost(); },
     title: `${IDENTITY.brand} — ${IDENTITY.name}`,
-    description: `${IDENTITY.brand}: interactive 3D portfolio of ${IDENTITY.name}, ${IDENTITY.identity} Based in ${IDENTITY.location}. ${IDENTITY.signature}`,
+    description: `${IDENTITY.brand}: interactive 3D portfolio of ${IDENTITY.name}, ${IDENTITY.identity} Based in ${IDENTITY.location}. ${IDENTITY.signature} View professional CV and verified projects.`,
     author: IDENTITY.name,
     keywords: [
         IDENTITY.brand,
@@ -139,30 +139,40 @@ export const getActiveSocialLinks = () =>
 // Structured content definitions
 // ---------------------------------------------------------------------------
 
-/** Personal biography — only verified identity facts until expanded by the author. */
+/** Professional biography — from the owner's verified professional CV. */
 export const BIOGRAPHY = Object.freeze({
     heading: `About ${IDENTITY.name}`,
     headline: `${IDENTITY.brand} — ${IDENTITY.role}`,
     intro: `${IDENTITY.name} — ${IDENTITY.identity} Based in ${IDENTITY.location}. ${IDENTITY.signature}`,
     paragraphs: [
-        `${IDENTITY.name} creates at the intersection of artificial intelligence, product vision and interactive technology. Working from ${IDENTITY.location}, the focus is on building experiences that turn ambitious ideas into usable, memorable products.`,
-        `${IDENTITY.brand} is the home for that work — ${IDENTITY.signature}`,
+        `Rwandan technology creator and product visionary focused on artificial intelligence, digital innovation, and technology-led problem solving. Founder of iCode, an AI-powered coding-agent ecosystem developed for developers. Uses AI tools and agentic development workflows to turn product ideas into working prototypes and software initiatives, while coordinating product direction, testing, integration, and deployment.`,
+        `Currently studying Networking and Internet Technologies at TVET Level 4 and building a portfolio of projects across developer tools, digital management systems, programming languages, and computing infrastructure.`,
+        `I believe technology should not only solve existing problems but also create possibilities that previously seemed out of reach. My ambition is to build useful, accessible innovations that empower people, strengthen Africa's technology ecosystem, and contribute to global progress. ${IDENTITY.signature}`,
     ],
     location: IDENTITY.location,
     identity: IDENTITY.identity,
     signature: IDENTITY.signature,
-    // Detailed career narrative, verified credentials and links can be added here.
     extended: [],
 });
 
 /**
- * Education — structured slots awaiting verified details.
+ * Education — from the owner's verified professional CV.
  * Entry shape: { institution, degree, field, location, period, description, url }
  */
 export const EDUCATION = Object.freeze({
     heading: 'Education',
-    subtitle: 'Details to be added',
-    items: [],
+    subtitle: 'Networking and Internet Technologies',
+    items: [
+        {
+            institution: 'Karenge Adventist Secondary School (KASS)',
+            degree: 'TVET Level 4',
+            field: 'Networking and Internet Technologies',
+            location: 'Rwamagana District, Rwanda',
+            period: 'Current studies',
+            description: 'Relevant modules: Database Development; Technical Drawing; Fiber Optic Network Deployment; IoT System Development; IoT Web Application Development; Windows Server Administration.',
+            url: null,
+        },
+    ],
 });
 
 /**
@@ -177,9 +187,9 @@ export const EDUCATION = Object.freeze({
 export const PROJECTS = Object.freeze([
     {
         id: 'icode',
-        title: 'iCode',
-        description: 'AI-powered coding assistant ecosystem: terminal agent, desktop app, editor and control server.',
-        url: 'https://icodeai.vercel.app',
+        title: 'iCode AI',
+        description: 'Founder / Product Creator — AI-powered coding-agent ecosystem with CLI, desktop application, experimental editor, website and control-server components.',
+        url: 'https://icodeai.us.ci',
         liveUrl: 'https://icodeai.us.ci',
         supports: [
             'https://github.com/irabizipaisiblevalentin/icode-website',
@@ -203,8 +213,8 @@ export const PROJECTS = Object.freeze([
     },
     {
         id: 'i-language',
-        title: 'I',
-        description: 'Programming language with natural Kinyarwanda syntax, compiler, VM and I Studio IDE.',
+        title: 'I Programming Language',
+        description: 'Kinyarwanda-oriented programming language project with a reference compiler, virtual machine, standard-library modules, project tooling and IDE initiatives.',
         url: 'https://github.com/irabizipaisiblevalentin/I',
         techStack: [resolveAsset('badgePython'), resolveAsset('badgeKinyarwanda')],
         front: resolveAsset('projectIFront'),
@@ -213,8 +223,8 @@ export const PROJECTS = Object.freeze([
     },
     {
         id: 'la-porte-a-d-or',
-        title: "La Porte d'Or",
-        description: 'Digital choir management and music library platform with admissions, attendance and reports.',
+        title: "Chorale La Porte d'Or",
+        description: 'Database-backed choir management and music platform covering membership, admissions, attendance, music library, events, communications, administration and reporting.',
         url: 'https://github.com/irabizipaisiblevalentin/La-porte-a-D-or',
         techStack: [
             resolveAsset('badgeTypescript'),
@@ -231,27 +241,29 @@ export const PROJECTS = Object.freeze([
 ]);
 
 /**
- * Technical interests — domains derived strictly from the stated identity.
+ * Technical interests & capabilities — from the owner's verified professional CV.
  * Entry shape: { title, description }
  */
 export const TECHNICAL_INTERESTS = Object.freeze({
     heading: 'Technical Interests',
-    subtitle: 'AI-driven technology & product vision',
+    subtitle: 'AI & product workflows · software · systems · delivery',
     items: [
-        { title: 'AI-Driven Technology', description: 'Applying artificial intelligence to build capable, forward-looking technology.' },
-        { title: 'Product Vision', description: 'Shaping ideas into coherent products with a clear purpose and direction.' },
-        { title: 'Interactive Experiences', description: 'Exploring expressive, browser-native interfaces and real-time 3D.' },
-        { title: 'Creative Engineering', description: 'Building beyond imagination through experimentation and craft.' },
+        { title: 'AI & Product Workflows', description: 'AI-assisted development; prompt engineering; AI-agent utilization and orchestration; product conceptualization and development coordination.' },
+        { title: 'Software & Web Technologies', description: 'React; TypeScript; JavaScript; Python; HTML; CSS; Node.js; SQLite; web application fundamentals.' },
+        { title: 'Systems & Infrastructure', description: 'Networking fundamentals; database concepts; IoT; Windows Server administration fundamentals; Git and GitHub.' },
+        { title: 'Product Delivery', description: 'Requirements exploration; prototyping; testing coordination; integration planning; technical documentation; deployment workflows.' },
     ],
-    // Verified stacks, tools and certifications can be added here.
-    stack: [],
+    stack: ['React', 'TypeScript', 'JavaScript', 'Python', 'HTML', 'CSS', 'Node.js', 'SQLite', 'Git', 'GitHub', 'Windows Server', 'IoT'],
 });
 
+/** Owner's professional CV (PDF), published with the portfolio. */
+export const CV_URL = '/Irabizi_Paisible_Valentin_Professional_CV.pdf';
+
 /**
- * Achievements — owner-earned certificates from certificates/.
- * Image awards (Hack The Box) and PDF certificates (Udacity) each have a dark
- * default texture and a full-color texture revealed on hover; clicking opens
- * the enlarged document/image in the existing overlay.
+ * Achievements — owner-earned certificates from certificates/ plus training
+ * certificates listed on the professional CV.
+ * Each card has a dark default texture and a full-color texture revealed on
+ * hover; clicking opens the enlarged document/image in the existing overlay.
  */
 const VERIFIED_CERTIFICATES = Object.freeze([
     {
@@ -304,11 +316,25 @@ const VERIFIED_CERTIFICATES = Object.freeze([
         pdf: '/certificates/programming-fundamentals.pdf',
         url: '/certificates/programming-fundamentals.pdf',
     },
+    {
+        id: 'stp26-training', kind: 'pdf', label: "STP'26 Training",
+        title: "STP'26 Training — Certificate", date: '', issuer: 'Listed on Professional CV',
+        dark: resolveAsset('certStp26TrainingDark'), color: resolveAsset('certStp26TrainingColor'),
+        image: resolveAsset('certStp26TrainingColor'),
+        pdf: CV_URL, url: CV_URL,
+    },
+    {
+        id: 'ejolabs-training', kind: 'pdf', label: 'EjoLabs Training',
+        title: 'EjoLabs Training — Certificate', date: '', issuer: 'Listed on Professional CV',
+        dark: resolveAsset('certEjolabsTrainingDark'), color: resolveAsset('certEjolabsTrainingColor'),
+        image: resolveAsset('certEjolabsTrainingColor'),
+        pdf: CV_URL, url: CV_URL,
+    },
 ]);
 
 export const ACHIEVEMENTS = Object.freeze({
-    heading: 'Awards',
-    subtitle: 'certificates & credentials',
+    heading: 'Certificates',
+    subtitle: 'credentials & training',
     items: VERIFIED_CERTIFICATES,
     /** Shape consumed by the existing 3D About awards milestone & overlay. */
     awardsData: {
@@ -388,7 +414,8 @@ export const CONTACT = Object.freeze({
     phoneDisplay: '+250 792 785 573',
     telUrl: 'tel:+250792785573',
     whatsappUrl: 'https://wa.me/250792785573',
-    email: null, // Add a verified email address when provided.
+    email: 'irabizipaisiblevalentin@gmail.com', // Verified on professional CV.
+    cvUrl: CV_URL,
     availability: null,
     formEndpoint: 'https://api.web3forms.com/submit',
     formKeyEnv: 'VITE_WEB3FORMS_KEY',
@@ -410,7 +437,7 @@ export const ROOM_META = Object.freeze({
     about: {
         path: '/about',
         title: `About — ${IDENTITY.brand}`,
-        description: `About ${IDENTITY.name}. ${IDENTITY.identity} Based in ${IDENTITY.location}. ${IDENTITY.signature}`,
+        description: `About ${IDENTITY.name}, ${IDENTITY.identity} Based in ${IDENTITY.location}. Certificates, education and professional CV. ${IDENTITY.signature}`,
     },
     gallery: {
         path: '/gallery',

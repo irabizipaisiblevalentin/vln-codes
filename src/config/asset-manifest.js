@@ -64,13 +64,17 @@ export const ASSET_SEMANTIC_KEYS = {
     "certAndroidFundamentalsDark": "/assets/vln/certificates/android-fundamentals-dark.webp",
     "certDataAnalysisFundamentalsDark": "/assets/vln/certificates/data-analysis-fundamentals-dark.webp",
     "certProgrammingFundamentalsDark": "/assets/vln/certificates/programming-fundamentals-dark.webp",
+    "certStp26TrainingDark": "/assets/vln/certificates/stp26-training-dark.webp",
+    "certEjolabsTrainingDark": "/assets/vln/certificates/ejolabs-training-dark.webp",
     "certHtbLogoColor": "/assets/vln/certificates/htb-logo-color.webp",
     "certHtb2Color": "/assets/vln/certificates/htb-2-color.webp",
     "certHtb3Color": "/assets/vln/certificates/htb-3-color.webp",
     "certAiFundamentalsColor": "/assets/vln/certificates/ai-fundamentals-color.webp",
     "certAndroidFundamentalsColor": "/assets/vln/certificates/android-fundamentals-color.webp",
     "certDataAnalysisFundamentalsColor": "/assets/vln/certificates/data-analysis-fundamentals-color.webp",
-    "certProgrammingFundamentalsColor": "/assets/vln/certificates/programming-fundamentals-color.webp"
+    "certProgrammingFundamentalsColor": "/assets/vln/certificates/programming-fundamentals-color.webp",
+    "certStp26TrainingColor": "/assets/vln/certificates/stp26-training-color.webp",
+    "certEjolabsTrainingColor": "/assets/vln/certificates/ejolabs-training-color.webp"
 };
 
 export const ASSET_MANIFEST = {
@@ -3136,6 +3140,22 @@ export const ASSET_MANIFEST = {
     "placeholder": false,
     "source": "certificates/Learn the Latest Tech Skills; Advance Your Career _ Udacity.pdf"
   },
+  "/assets/vln/certificates/stp26-training-dark.webp": {
+    "key": "certStp26TrainingDark",
+    "category": "certificates",
+    "path": "/assets/vln/certificates/stp26-training-dark.webp",
+    "status": "replaced-original",
+    "placeholder": false,
+    "source": "certificates/Irabizi_Paisible_Valentin_Professional_CV.pdf"
+  },
+  "/assets/vln/certificates/ejolabs-training-dark.webp": {
+    "key": "certEjolabsTrainingDark",
+    "category": "certificates",
+    "path": "/assets/vln/certificates/ejolabs-training-dark.webp",
+    "status": "replaced-original",
+    "placeholder": false,
+    "source": "certificates/Irabizi_Paisible_Valentin_Professional_CV.pdf"
+  },
   "/assets/vln/certificates/htb-logo-color.webp": {
     "key": "certHtbLogoColor",
     "category": "certificates",
@@ -3191,6 +3211,22 @@ export const ASSET_MANIFEST = {
     "status": "replaced-original",
     "placeholder": false,
     "source": "certificates/Learn the Latest Tech Skills; Advance Your Career _ Udacity.pdf"
+  },
+  "/assets/vln/certificates/stp26-training-color.webp": {
+    "key": "certStp26TrainingColor",
+    "category": "certificates",
+    "path": "/assets/vln/certificates/stp26-training-color.webp",
+    "status": "replaced-original",
+    "placeholder": false,
+    "source": "certificates/Irabizi_Paisible_Valentin_Professional_CV.pdf"
+  },
+  "/assets/vln/certificates/ejolabs-training-color.webp": {
+    "key": "certEjolabsTrainingColor",
+    "category": "certificates",
+    "path": "/assets/vln/certificates/ejolabs-training-color.webp",
+    "status": "replaced-original",
+    "placeholder": false,
+    "source": "certificates/Irabizi_Paisible_Valentin_Professional_CV.pdf"
   },
   "/assets/vln/branding/favicon-16.png": {
     "key": "favicon",

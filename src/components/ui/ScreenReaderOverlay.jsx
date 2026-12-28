@@ -78,7 +78,8 @@ const ScreenReaderOverlay = () => {
                         {currentRoom === 'about' && (
                             <div aria-label="About room content">
                                 <h3>About Me</h3>
-                                <p>This room contains my personal story, awards, journey milestones, and technology skills displayed as interactive balloons.</p>
+                                <p>This room contains my personal story, certificates, education, and technology skills displayed as interactive balloons.</p>
+                                <p><a href={CONTACT.cvUrl} target="_blank" rel="noopener noreferrer">View or download my professional CV (PDF)</a></p>
                                 
                                 <section>
                                     <h4>{TECHNICAL_INTERESTS.heading}</h4>
@@ -115,6 +116,8 @@ const ScreenReaderOverlay = () => {
                                 <ul>
                                     <li><a href={CONTACT.telUrl}>Call {CONTACT.phoneDisplay}</a></li>
                                     <li><a href={CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer">Message on WhatsApp ({CONTACT.phoneDisplay})</a></li>
+                                    {CONTACT.email && <li><a href={`mailto:${CONTACT.email}`}>Email {CONTACT.email}</a></li>}
+                                    <li><a href={CONTACT.cvUrl} target="_blank" rel="noopener noreferrer">Professional CV (PDF)</a></li>
                                 </ul>
                             </div>
                         )}
